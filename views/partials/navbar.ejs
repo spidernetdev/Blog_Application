@@ -23,31 +23,25 @@
                 </li>
 
                 <% if (locals.user) { %>
-                <!-- Add Blog Link -->
+                <!-- User Section -->
                 <li class="nav-item">
-                    <a class="nav-link nav-animated" href="/add-blog">Add Blog</a>
-                </li>
-
-                <!-- User Dropdown -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle nav-animated" href="#" role="button"
-                        data-bs-toggle="dropdown">
-                        <span class="user-pill">Pushkar</span>
+                    <a class="nav-link nav-animated d-flex align-items-center gap-2" href="/add-blog">
+                         <span class="user-pill"><%= locals.user.fullName %></span>
                     </a>
-                    <ul class="dropdown-menu dropdown-dark animate-dropdown">
-                        <li>
-                            <a class="dropdown-item" href="/user/logout">Logout</a>
-                        </li>
-                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-button-logout ms-lg-2" href="/user/logout">
+                        Logout
+                    </a>
                 </li>
 
                 <% } else { %>
-                <!-- Signup/Login -->
+                <!-- Auth Section -->
                 <li class="nav-item">
-                    <a class="nav-link nav-animated" href="/user/signup">Create Account</a>
+                    <a class="nav-link nav-animated" href="/user/signup">Signup</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link btn btn-primary btn-sm px-3 ms-lg-2" href="/user/login">
+                    <a class="nav-link nav-button-login ms-lg-2" href="/user/login">
                         Login
                     </a>
                 </li>

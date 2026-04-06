@@ -69,9 +69,14 @@ youtube-blog/
    ```
 ---
 ## 📸 Preview
+
+![User Interface Preview](./public/Images/preview.png)
+
 The application features a sleek dark-themed interface inspired by modern GitHub/developer aesthetics:
-- **Homepage**: Grid layout for blogs.
-- **Add Blog**: Clean form with image upload capability.
-- **View Blog**: Responsive typography with a dedicated comment section.
+- **Homepage**: Animated wave visualizer with glassmorphic cards.
+- **Access Control**: Distinct Login/Signup/Logout flows with automatic session management.
+- **Blog Feed**: Compressed grid layout for high-density information display.
+- **Add Blog**: Dynamic forms with integrated image upload capability.
+
 ---
 Developed with ❤️ by PUSHKAR
