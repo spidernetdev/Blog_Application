@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') -%>
+    <title>Add Blog</title>
+
+    <style>
+        body {
+            background: #0d1117;
+            color: #c9d1d9;
+        }
+
+        /* Card */
+        .card-dark {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+        }
+
+        /* Headings */
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f0f6fc;
+        }
+
+        /* Inputs */
+        .form-label {
+            color: #f0f6fc;
+            font-weight: 500;
+        }
+
+        .form-control {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 10px;
+        }
+
+        .form-control::placeholder {
+            color: #8b949e;
+        }
+
+        .form-control:focus {
+            background: #0d1117;
+            color: #fff;
+            border-color: #58a6ff;
+            box-shadow: none;
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* File input */
+        input[type="file"]::file-selector-button {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 6px 14px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #30363d;
+        }
+
+        /* Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #1f6feb, #388bfd);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./partials/navbar') -%>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+
+                <div class="card card-dark shadow-lg">
+                    <div class="card-body p-4 p-md-5">
+
+                        <h1 class="page-title mb-4 text-center">
+                            Create New Blog
+                        </h1>
+
+                        <form action="/add-blog" method="post" enctype="multipart/form-data">
+
+                            <!-- Title -->
+                            <div class="mb-4">
+                                <label for="title" class="form-label">
+                                    Blog Title
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control"
+                                    id="title" 
+                                    name="title"
+                                    placeholder="Enter blog title"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Body -->
+                            <div class="mb-4">
+                                <label for="body" class="form-label">
+                                    Blog Content
+                                </label>
+                                <textarea 
+                                    class="form-control"
+                                    id="body"
+                                    name="body"
+                                    placeholder="Write your blog content here..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <!-- Cover Image -->
+                            <div class="mb-4">
+                                <label for="file" class="form-label">
+                                    Cover Image
+                                </label>
+                                <input 
+                                    type="file" 
+                                    class="form-control"
+                                    id="file" 
+                                    name="file"
+                                    accept="image/*"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    Publish Blog
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include('./partials/script') -%>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./head') -%>
+    <title>Signup</title>
+
+    <style>
+        body {
+            background: #0d1117;
+            color: #c9d1d9;
+        }
+
+        .auth-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f0f6fc;
+        }
+
+        .form-label {
+            color: #f0f6fc;
+            font-weight: 500;
+        }
+
+        .form-control {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 10px;
+        }
+
+        .form-control::placeholder {
+            color: #8b949e;
+        }
+
+        .form-control:focus {
+            background: #0d1117;
+            color: #fff;
+            border-color: #58a6ff;
+            box-shadow: none;
+        }
+
+        .form-text {
+            color: #8b949e;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1f6feb, #388bfd);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./navbar') -%>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                <div class="card auth-card shadow-lg">
+                    <div class="card-body p-4 p-md-5">
+
+                        <h2 class="auth-title text-center mb-4">
+                            Create Account
+                        </h2>
+
+                        <form action="/user/signup" method="post">
+
+                            <div class="mb-4">
+                                <label class="form-label">Full Name</label>
+                                <input 
+                                    type="text"
+                                    name="fullName"
+                                    class="form-control"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Email address</label>
+                                <input 
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+                                <div class="form-text">
+                                    We'll never share your email.
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Password</label>
+                                <input 
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Create a password"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                Sign Up
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include('./script') -%>
+</body>
+
+</html>

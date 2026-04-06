@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-dark modern-navbar fixed-top">
+    <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="/">
+            <span class="brand-glow">BLOGS</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                <!-- Home Link -->
+                <li class="nav-item">
+                    <a class="nav-link nav-animated active" href="/">Home</a>
+                </li>
+
+                <% if (locals.user) { %>
+                <!-- Add Blog Link -->
+                <li class="nav-item">
+                    <a class="nav-link nav-animated" href="/add-blog">Add Blog</a>
+                </li>
+
+                <!-- User Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle nav-animated" href="#" role="button"
+                        data-bs-toggle="dropdown">
+                        <span class="user-pill">Pushkar</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-dark animate-dropdown">
+                        <li>
+                            <a class="dropdown-item" href="/user/logout">Logout</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <% } else { %>
+                <!-- Signup/Login -->
+                <li class="nav-item">
+                    <a class="nav-link nav-animated" href="/user/signup">Create Account</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-primary btn-sm px-3 ms-lg-2" href="/user/login">
+                        Login
+                    </a>
+                </li>
+                <% } %>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Error Alert -->
+<% if (locals.error) { %>
+<div class="container mt-5 pt-4">
+    <div class="alert alert-danger shadow-sm">
+        <%= locals.error %>
+    </div>
+</div>
+<% } %>
